@@ -33,13 +33,19 @@ class FallingProp:
             self.body.angle = 0.0
 
     def draw(self, surface):
+        # A compact AKM-inspired cartoon silhouette; deliberately decorative.
         x, y = int(self.body.x), int(self.body.y)
-        layer = pygame.Surface((130, 54), pygame.SRCALPHA)
-        pygame.draw.rect(layer, BLACK, (10, 18, 108, 18), border_radius=5)
-        pygame.draw.rect(layer, (95, 98, 102), (16, 21, 96, 12), border_radius=3)
-        pygame.draw.rect(layer, BLACK, (72, 12, 28, 8), border_radius=2)
-        pygame.draw.rect(layer, ACCENT, (24, 21, 13, 12), border_radius=2)
-        pygame.draw.rect(layer, WHITE, (42, 23, 24, 3), border_radius=1)
+        layer = pygame.Surface((156, 74), pygame.SRCALPHA)
+        pygame.draw.rect(layer, BLACK, (8, 29, 42, 13), border_radius=3)       # stock
+        pygame.draw.rect(layer, BLACK, (43, 24, 62, 22), border_radius=4)      # receiver
+        pygame.draw.rect(layer, (95, 98, 102), (49, 28, 50, 13), border_radius=2)
+        pygame.draw.rect(layer, BLACK, (101, 30, 45, 7), border_radius=2)      # barrel
+        pygame.draw.rect(layer, BLACK, (140, 27, 8, 13), border_radius=1)     # muzzle
+        pygame.draw.rect(layer, ACCENT, (57, 29, 11, 12), border_radius=2)
+        pygame.draw.rect(layer, WHITE, (73, 31, 23, 3), border_radius=1)
+        pygame.draw.polygon(layer, BLACK, [(72, 44), (92, 44), (100, 66), (87, 68), (78, 51)])
+        pygame.draw.polygon(layer, BLACK, [(101, 43), (118, 44), (123, 61), (116, 65), (106, 49)])
+        pygame.draw.line(layer, WHITE, (17, 34), (42, 34), 2)
         rotated = pygame.transform.rotate(layer, -math.degrees(self.body.angle))
         surface.blit(rotated, rotated.get_rect(center=(x, y)))
 
