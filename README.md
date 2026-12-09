@@ -1,6 +1,6 @@
 # Interactive 2D Stickman
 
-A procedural 2D animation playground built with Python, Pygame, OpenCV and MediaPipe. It features a Xiao-Xiao-inspired monochrome stick figure, a timed prop-impact sequence, skeletal poses, a ball interaction, optional webcam hand tracking, face detection, and stylized screen effects.
+A procedural 2D animation playground built with Python, Pygame, OpenCV and MediaPipe. It features a Xiao-Xiao-inspired monochrome stick figure, a timed AKM-inspired prop-impact sequence, skeletal poses, a ball interaction with a visible shot tracer, optional webcam hand tracking, face detection, and stylized screen effects.
 
 ## Requirements
 
