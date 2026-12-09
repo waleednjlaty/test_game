@@ -54,6 +54,13 @@ class Stickman:
             self._draw_sitting(surface, hip)
         elif self.pose in ("guard", "celebrate", "stunned"):
             self._draw_guard(surface, hip, celebrate=self.pose == "celebrate")
+            if self.pose == "stunned":
+                head = (int(self.x - 12), int(self.hip_y - 96))
+                for dx, dy in ((-25, -12), (0, -28), (24, -10)):
+                    center = (head[0] + dx, head[1] + dy)
+                    pygame.draw.circle(surface, WHITE, center, 5, 2)
+                    pygame.draw.line(surface, WHITE, (center[0] - 7, center[1]), (center[0] + 7, center[1]), 2)
+                    pygame.draw.line(surface, WHITE, (center[0], center[1] - 7), (center[0], center[1] + 7), 2)
 
     def _line(self, surface, a, b, width=9):
         a = (int(a[0]), int(a[1]))
