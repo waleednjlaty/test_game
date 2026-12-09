@@ -11,12 +11,24 @@ class FallingProp:
         self.body = Body(x, y, radius=13)
         self.state = "falling"
         self.bounce_done = False
+        self.held = False
 
     @property
     def settled(self):
         return self.state == "settled"
 
+    def attach_to_hand(self, x, y):
+        self.held = True
+        self.body.x, self.body.y = float(x), float(y)
+        self.body.vx = self.body.vy = 0.0
+        self.body.angular_velocity = 0.0
+        self.body.angle = 0.0
+        self.body.resting = True
+        self.state = "held"
+
     def update(self, dt, floor_y, head_point):
+        if self.held:
+            return
         if self.state == "falling":
             if not self.bounce_done and self.body.y >= head_point[1] - 12 and self.body.vy > 0:
                 if abs(self.body.x - head_point[0]) < 42:
