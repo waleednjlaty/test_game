@@ -35,6 +35,8 @@ class Scene:
         self.ball = None
         self.effects = Effects()
         self.pointer = None
+        self.shot_line = None
+        self.ball_shot = False
         self.face_latched = False
         self.exit_x = self.character.x
         self.message = ""
@@ -46,6 +48,10 @@ class Scene:
     def update(self, dt, tracker=None, force_finale=False):
         self.timer += dt
         self.effects.update(dt)
+        if self.shot_line is not None:
+            origin, target, remaining = self.shot_line
+            remaining -= dt
+            self.shot_line = (origin, target, remaining) if remaining > 0 else None
         if tracker and tracker.pointer:
             self.pointer = (tracker.pointer[0] * WIDTH, tracker.pointer[1] * HEIGHT)
 
@@ -92,6 +98,9 @@ class Scene:
             pinched = bool(tracker and tracker.pinch)
             if not self.ball.dropped and (pinched or self.timer >= 1.8):
                 self.ball.drop()
+                origin = (int(self.character.x + 51), int(self.character.hip_y - 138))
+                self.shot_line = (origin, (int(self.ball.x), int(self.ball.y)), 0.18)
+                self.ball_shot = True
                 self.effects.burst(self.ball.x, self.ball.y, 18, ACCENT)
             if self.ball.dropped and self.ball.y >= GROUND_Y - self.ball.radius - 1:
                 if not self.ball.hit:
@@ -146,6 +155,10 @@ class Scene:
             self.ball.draw(screen)
         self.character.draw(screen)
         self.effects.draw(screen)
+        if self.shot_line is not None:
+            origin, target, _ = self.shot_line
+            pygame.draw.line(screen, ACCENT, origin, target, 4)
+            pygame.draw.circle(screen, WHITE, target, 5)
         self._draw_hud(screen)
         if self.pointer:
             pygame.draw.circle(screen, ACCENT, (int(self.pointer[0]), int(self.pointer[1])), 9, 2)
