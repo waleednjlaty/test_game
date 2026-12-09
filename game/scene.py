@@ -87,12 +87,16 @@ class Scene:
                 self.transition(Stage.GUARD)
         elif self.stage == Stage.GUARD:
             self.character.set_pose("guard")
+            if self.prop:
+                self.prop.attach_to_hand(self.character.x + 105, self.character.hip_y - 65)
             self.character.update(dt)
             if self.timer >= 1.6:
                 self.ball = Ball(self.character.x + 45, GROUND_Y - 82)
                 self.transition(Stage.BALL)
         elif self.stage == Stage.BALL:
             self.character.set_pose("guard")
+            if self.prop:
+                self.prop.attach_to_hand(self.character.x + 105, self.character.hip_y - 65)
             self.character.update(dt)
             self.ball.update(dt, GROUND_Y)
             pinched = bool(tracker and tracker.pinch)
@@ -110,11 +114,15 @@ class Scene:
                     self.character.set_pose("celebrate")
                     self.transition(Stage.CELEBRATE)
         elif self.stage == Stage.CELEBRATE:
+            if self.prop:
+                self.prop.attach_to_hand(self.character.x + 105, self.character.hip_y - 65)
             self.character.set_pose("celebrate")
             self.character.update(dt)
             if self.timer >= 1.1:
                 self.transition(Stage.FINALE)
         elif self.stage == Stage.FINALE:
+            if self.prop:
+                self.prop.attach_to_hand(self.character.x + 105, self.character.hip_y - 65)
             self.character.set_pose("guard")
             self.character.update(dt)
             if force_finale or (tracker and tracker.face_detected):
@@ -126,11 +134,15 @@ class Scene:
             elif self.timer >= 8.0:
                 self.message = "SHOW YOUR FACE OR PRESS F"
         elif self.stage == Stage.STUNNED:
+            if self.prop:
+                self.prop.attach_to_hand(self.character.x + 105, self.character.hip_y - 65)
             self.character.set_pose("stunned")
             self.character.update(dt)
             if self.timer >= 1.35:
                 self.transition(Stage.EXIT)
         elif self.stage == Stage.EXIT:
+            if self.prop:
+                self.prop.attach_to_hand(self.character.x + 105, self.character.hip_y - 65)
             self.character.set_pose("guard")
             self.exit_x += 280 * dt
             self.character.x = self.exit_x
