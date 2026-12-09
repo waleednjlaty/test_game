@@ -16,6 +16,7 @@ class Stage(Enum):
     SCRATCH = auto()
     GUARD = auto()
     BALL = auto()
+    CELEBRATE = auto()
     FINALE = auto()
     STUNNED = auto()
     EXIT = auto()
@@ -98,7 +99,12 @@ class Scene:
                     self.effects.burst(self.ball.x, self.ball.y, 24, WHITE)
                 if self.timer >= 2.7:
                     self.character.set_pose("celebrate")
-                    self.transition(Stage.FINALE)
+                    self.transition(Stage.CELEBRATE)
+        elif self.stage == Stage.CELEBRATE:
+            self.character.set_pose("celebrate")
+            self.character.update(dt)
+            if self.timer >= 1.1:
+                self.transition(Stage.FINALE)
         elif self.stage == Stage.FINALE:
             self.character.set_pose("guard")
             self.character.update(dt)
